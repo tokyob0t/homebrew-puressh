@@ -11,12 +11,11 @@ class Puressh < Formula
     strategy :github_latest
   end
 
-  # puressh installs drop-in replacements for ssh, sshd, sftp, scp and
-  # ssh-keygen. Linking them into HOMEBREW_PREFIX/bin would shadow the system
-  # OpenSSH tools and the `openssh` formula, so the keg stays unlinked.
-  keg_only "the binaries shadow the system OpenSSH tools"
-
   depends_on "rust" => :build
+
+  # puressh ships drop-in replacements for ssh, sshd, sftp, scp and
+  # ssh-keygen, so it cannot share HOMEBREW_PREFIX with OpenSSH's formula.
+  conflicts_with "openssh", because: "both install ssh binaries"
 
   def install
     system "cargo", "install", *std_cargo_args(path: ".", features: %w[server agent])
@@ -24,14 +23,14 @@ class Puressh < Formula
 
   def caveats
     <<~EOS
-      puressh provides drop-in replacements for the OpenSSH tools, so it is
-      keg-only to avoid shadowing the system ssh. Call it by full path:
+      puressh installs OpenSSH-compatible binaries, so ssh, scp, sftp,
+      ssh-keygen, ssh-add, ssh-agent, ssh-keyscan and sshd now resolve to
+      puressh through #{HOMEBREW_PREFIX}/bin.
 
-        #{opt_bin}/ssh user@host
+      The system OpenSSH remains untouched: call /usr/bin/ssh explicitly if
+      puressh gets in the way, or stop overriding it with:
 
-      or link it explicitly, accepting that it then takes precedence:
-
-        brew link --overwrite --force puressh
+        brew unlink puressh
     EOS
   end
 

@@ -31,23 +31,27 @@ formula alone is enough:
 brew trust --formula tokyob0t/puressh/puressh
 ```
 
-## Note on keg-only
+## OpenSSH override
 
-The formula ships OpenSSH-compatible binaries (`ssh`, `sshd`, `sftp`, `scp`,
-`ssh-keygen`, `ssh-agent`, `ssh-add`, `ssh-keyscan`), so it is
-`keg_only :provided_by_macos` and is **not** linked into `HOMEBREW_PREFIX/bin`.
-Use the full path:
-
-```sh
-"$(brew --prefix puressh)/bin/ssh" user@host
-```
-
-Link it explicitly only if you accept that it takes precedence over the system
-OpenSSH:
+The formula installs OpenSSH-compatible binaries (`ssh`, `sshd`, `sftp`,
+`scp`, `ssh-keygen`, `ssh-agent`, `ssh-add`, `ssh-keyscan`) and links them like
+any other package. With the standard Homebrew `PATH` they take precedence over
+the system tools:
 
 ```sh
-brew link --overwrite --force puressh
+which ssh   # /opt/homebrew/bin/ssh
+ssh -V      # puressh_0.2.9 (pure-Rust SSH, OpenSSH-compatible)
 ```
+
+The system OpenSSH is untouched. Call it explicitly, or stop the override:
+
+```sh
+/usr/bin/ssh user@host
+# or
+brew unlink puressh
+```
+
+`openssh` cannot be installed alongside this formula: both provide `bin/ssh`.
 
 ## Documentation
 
