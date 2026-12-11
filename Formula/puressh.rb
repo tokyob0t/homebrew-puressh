@@ -1,8 +1,8 @@
 class Puressh < Formula
   desc "Pure-Rust SSH implementation with an OpenSSH-compatible CLI"
   homepage "https://github.com/KarpelesLab/puressh"
-  url "https://github.com/KarpelesLab/puressh/releases/download/v0.2.9/puressh_0.2.9.orig.tar.xz"
-  sha256 "23c8a9769764ce7feb54130ab1696f1039a6034a9f9312be0feaa26be5eba4fe"
+  url "https://github.com/KarpelesLab/puressh/releases/download/v0.2.10/puressh_0.2.10.orig.tar.xz"
+  sha256 "11196ae77adfbe4b1ab8526eb5973aa5f777bb832eab4790c84d13f2e073ee8d"
   license "MIT"
   head "https://github.com/KarpelesLab/puressh.git", branch: "master"
 
